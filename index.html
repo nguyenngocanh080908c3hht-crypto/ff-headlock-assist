@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="FF HEADLOCK ASSIST - công cụ luyện thao tác vuốt và kiểm tra thiết bị độc lập.">
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <title>FF HEADLOCK ASSIST</title>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="eyebrow">iOS EDITION · v1.0</div>
+    <h1>FF <span>HEADLOCK</span></h1>
+    <p class="sub">Touch • Drag • Stability</p>
+  </div>
+  <div class="device-pill">iPhone / iOS</div>
+</header>
+
+<main>
+  <section class="hero panel">
+    <div class="hero-copy">
+      <div class="eyebrow cyan">AIM CONTROL LAB</div>
+      <h2>Luyện vuốt có kiểm soát.</h2>
+      <p>Đo thao tác, nhận biết xu hướng kéo quá mức và theo dõi độ ổn định thiết bị.</p>
+      <button class="primary" data-go="trainer">Bắt đầu luyện tập <span>↗</span></button>
+    </div>
+    <div class="reticle" aria-hidden="true"><i></i><b></b></div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Công cụ</h2></div><span class="live-dot">LOCAL</span></div>
+    <div class="cards">
+      <button class="tool-card" data-go="trainer"><span class="tool-icon">⌖</span><strong>Aim Practice</strong><small>Luyện vuốt và điểm dừng</small></button>
+      <button class="tool-card" data-go="analysis"><span class="tool-icon">〽</span><strong>Touch Analyzer</strong><small>Phân tích kết quả vuốt</small></button>
+      <button class="tool-card" data-go="device"><span class="tool-icon">◈</span><strong>Device Monitor</strong><small>Kiểm tra thiết bị</small></button>
+      <button class="tool-card" data-go="guide"><span class="tool-icon">⚙</span><strong>Settings Guide</strong><small>Thiết lập an toàn</small></button>
+    </div>
+  </section>
+
+  <section id="trainer" class="section panel view">
+    <div class="section-head"><div><div class="eyebrow">MODULE 01</div><h2>Aim Practice</h2></div><span class="tag">TRAINING ONLY</span></div>
+    <p class="muted">Chạm và vuốt từ điểm bắt đầu về phía mục tiêu. Bài tập chỉ đo thao tác trong vùng luyện tập này, không đọc hoặc điều khiển Free Fire.</p>
+    <div class="trainer-stats">
+      <div><small>Lượt thử</small><strong id="attempts">0</strong></div>
+      <div><small>Độ lệch TB</small><strong id="avgError">—</strong></div>
+      <div><small>Xu hướng</small><strong id="trend">—</strong></div>
+    </div>
+    <div class="practice-area" id="practiceArea">
+      <div class="instruction" id="instruction">Nhấn “Lượt mới” để bắt đầu</div>
+      <div class="start-point" id="startPoint"></div>
+      <div class="target" id="target"><span></span></div>
+      <div class="trail" id="trail"></div>
+    </div>
+    <div class="actions">
+      <button class="primary" id="newRound">Lượt mới</button>
+      <button class="secondary" id="resetStats">Xóa thống kê</button>
+    </div>
+    <div class="feedback" id="feedback" aria-live="polite">Kết quả luyện tập sẽ xuất hiện tại đây.</div>
+  </section>
+
+  <section id="analysis" class="section panel view">
+    <div class="section-head"><div><div class="eyebrow">MODULE 02</div><h2>Touch Analyzer</h2></div></div>
+    <div class="metric-list">
+      <div><span>Số lượt đã đo</span><strong id="aAttempts">0</strong></div>
+      <div><span>Độ lệch trung bình</span><strong id="aError">—</strong></div>
+      <div><span>Vuốt quá mục tiêu</span><strong id="aOver">0%</strong></div>
+      <div><span>Độ ổn định</span><strong id="aStability">Chưa đủ dữ liệu</strong></div>
+    </div>
+    <p class="note">Các chỉ số được tính từ bài tập mô phỏng trong PWA. Không đại diện cho độ chính xác bắn hoặc tỷ lệ headshot trong game.</p>
+  </section>
+
+  <section id="device" class="section panel view">
+    <div class="section-head"><div><div class="eyebrow">MODULE 03</div><h2>Device Monitor</h2></div></div>
+    <div class="metric-list">
+      <div><span>Thiết bị / trình duyệt</span><strong id="browserInfo">Đang kiểm tra…</strong></div>
+      <div><span>Mạng</span><strong id="networkInfo">Không xác định</strong></div>
+      <div><span>Trạng thái trang</span><strong id="visibilityInfo">Đang mở</strong></div>
+      <div><span>Chế độ</span><strong id="pwaInfo">Web / PWA</strong></div>
+    </div>
+    <div class="note">Safari không cho PWA đọc nhiệt độ pin, FPS của Free Fire, RAM hệ thống hoặc độ trễ cảm ứng trong game. Hãy dùng các mục này như thông tin tham khảo, không phải phép đo chuyên dụng.</div>
+    <button class="secondary" id="refreshDevice">Làm mới kiểm tra</button>
+  </section>
+
+  <section id="guide" class="section panel view">
+    <div class="section-head"><div><div class="eyebrow">MODULE 04</div><h2>Settings Guide</h2></div></div>
+    <div class="guide-item"><b>1. Màn hình</b><p>Giữ màn hình sạch, khô; tháo miếng dán bị bong hoặc nứt nếu nó ảnh hưởng thao tác.</p></div>
+    <div class="guide-item"><b>2. Thiết bị</b><p>Đóng ứng dụng không cần thiết trước khi chơi, tránh chơi khi máy quá nóng và giữ iOS ở trạng thái ổn định.</p></div>
+    <div class="guide-item"><b>3. Trong Free Fire</b><p>Điều chỉnh độ nhạy từng bước nhỏ trong phần cài đặt hợp lệ của game. Thử cùng một bài tập trước khi thay đổi tiếp.</p></div>
+    <div class="guide-item"><b>4. Trợ năng iOS</b><p>Không bật Touch Accommodations hoặc thay đổi cài đặt trợ năng chỉ để tìm cách tăng headshot; các thay đổi có thể ảnh hưởng toàn hệ thống.</p></div>
+    <div class="warning">Ứng dụng này không tạo aim assist, không hút tâm, không sửa đường đạn và không thay đổi hitbox.</div>
+  </section>
+</main>
+
+<footer>FF HEADLOCK ASSIST · Hoạt động cục bộ · Dữ liệu luyện tập lưu trên thiết bị</footer>
+<script src="js/app.js"></script>
+<script src="js/trainer.js"></script>
+<script src="js/device.js"></script>
+</body>
+</html>
